@@ -1,0 +1,1 @@
+[2026-01-02 07:51:34] local.INFO: ⏳ Slow Query Detected: {"sql":"select `content`, `key` from `custom_sections` where `section_for` = ? and `status` = ? order by `position` asc","bindings":["home","1"],"time":"111.84 ms"} 

@@ -1,0 +1,20 @@
+<IfModule mod_rewrite.c>
+    Options +FollowSymLinks
+
+    RewriteEngine On
+    RewriteBase /
+
+    # Allow direct access to storage files
+    RewriteCond %{REQUEST_URI} ^/storage/
+    RewriteCond %{DOCUMENT_ROOT}/storage/%{REQUEST_URI} -f
+    RewriteRule ^storage/(.*)$ storage/$1 [L]
+
+    RewriteRule ^index\.php$ - [L]
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule . /index.php [L]
+    
+    php_value upload_max_filesize 50M
+    php_value post_max_size 100M
+    php_value memory_limit 128M
+</IfModule>
